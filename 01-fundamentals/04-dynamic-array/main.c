@@ -57,24 +57,82 @@ int array_push(DynamicArray *arr, int value) {
 }
 
 int array_pop(DynamicArray *arr, int *value) {
-    // TODO
+    if (arr == NULL || arr->data == NULL || arr->capacity == 0 ||
+             arr->size == 0 || value == 0){
+        return -1;
+    }
+
+    *value = arr->data[arr->size-1];
+    arr->size--;
+    return 0;
 }
 
 void array_print(const DynamicArray *arr) {
-    // TODO
+    if (arr == NULL || arr->data == NULL){
+        return;
+    }
+    if (arr->size == 0){
+        printf("[]");
+        return;
+    }
+
+    printf("[ %i", arr->data[0]);
+    for (size_t i = 1; i < arr->size; i++){
+        printf(", %i", arr->data[i]);
+    }
+    printf(" ]");
+
+    return;
 }
 
 void array_free(DynamicArray *arr) {
-    // TODO
+    if (arr == NULL){
+        return;
+    }
+
+    free(arr->data);
+    arr->data = NULL;
+    arr->size = 0;
+    arr->capacity = 0;
+    return;
 }
 
 int main(void) {
+
+    DynamicArray newArr;
+
     // Initialize array.
+    array_init(&newArr, 2);
+
+    Printf("\n\n");
+
     // Push five integers.
+    array_pop(&newArr, 10);
+    array_pop(&newArr, 20);
+    array_pop(&newArr, 30);
+    array_pop(&newArr, 40);
+    array_pop(&newArr, 50);
+
+    Printf("\n\n");
+
     // Print array.
+    array_print(&newArr);
+
+    Printf("\n\n");
+
     // Pop an integer.
+    int removeThisInt = 50;
+    array_pop(&newArr, removeThisInt);
+
+    Printf("\n\n");
+
     // Print array again.
+    array_print(&newArr);
+
+    Printf("\n\n");
+
     // Free array.
+    array_free(&newArr);
 
     return 0;
 }
